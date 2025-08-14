@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: quickdeploy
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: backend } }
+  template:
+    metadata:
+      labels: { app: backend }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/actuator/prometheus"
+    spec:
+      containers:
+        - name: backend
+          image: ghcr.io/YOUR_GH_USERNAME/quickdeploy-backend:latest
+          ports: [{ containerPort: 8080 }]
+          env:
+            - name: JAVA_OPTS
+              value: "-Xms256m -Xmx512m"

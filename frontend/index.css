@@ -1,0 +1,9 @@
+:root { font-family: system-ui, Arial, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b1220; color: #e8eefc; }
+.container { max-width: 920px; margin: 24px auto; padding: 16px; }
+.card { background: #151e2f; border-radius: 14px; padding: 16px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+input, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #2a3550; background: #0f172a; color: #e8eefc; }
+button { cursor: pointer; }
+.grid { display:grid; gap:12px; grid-template-columns: 1fr 1fr 1fr; }
+pre { white-space: pre-wrap; word-break: break-word; }

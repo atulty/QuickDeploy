@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: quickdeploy
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: frontend } }
+  template:
+    metadata:
+      labels: { app: frontend }
+    spec:
+      containers:
+        - name: frontend
+          image: ghcr.io/YOUR_GH_USERNAME/quickdeploy-frontend:latest
+          ports: [{ containerPort: 80 }]
+          env:
+            - name: VITE_API_BASE
+              value: "http://backend.quickdeploy.svc.cluster.local:8080"
